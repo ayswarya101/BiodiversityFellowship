@@ -24,4 +24,4 @@ For future updates, edit the files, preview them locally, and run `npx vercel --
 5. Select **Deploy**. Future pushes to the connected branch deploy automatically.
 
 Vercel will serve `index.html` at the site root. The `vercel.json` configuration enables clean URLs and disables trailing slashes.
-The `.vercelignore` and `.gitignore` files keep backups and reference PDFs out of deployments and Git.
+The `.vercelignore` and `.gitignore` files keep backups and reference PDFs out of deployments and Git. Original HEIC photos are also excluded from deployment; browser-compatible JPEG copies are used in the gallery.

@@ -7,6 +7,8 @@
   --forest-deep: #254f7b;
   --blue: #3474b3;
   --blue-deep: #2d679f;
+  --grain-art-width: min(100vw, 1080px);
+  --grain-blue-overlay: rgba(45,103,159,.92);
   --paper: #eaf1f8;
   --paper-light: #f7fafe;
   --lime: #c9dcf1;
@@ -64,7 +66,8 @@ a {
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
   display: flex;
   min-height: 96px;
@@ -694,36 +697,48 @@ h2 em {
   isolation: isolate;
   overflow: hidden;
   padding: 82px 0 84px;
-  background: var(--blue);
+  background-color: var(--blue-deep);
+  background-image:
+    linear-gradient(var(--grain-blue-overlay), var(--grain-blue-overlay)),
+    url("Images/blue%20background.png");
+  background-position: center top, center top;
+  background-repeat: repeat, repeat-y;
+  background-size: auto, var(--grain-art-width) auto;
   color: var(--ink);
 }
 
-.learning-section::before {
+.learning-section::before,
+.learning-section::after,
+.meetings-section::before,
+.meetings-section::after {
   position: absolute;
-  z-index: -1;
-  top: 0;
+  z-index: 0;
   right: 0;
   left: 0;
-  height: 280px;
-  background:
-    linear-gradient(rgba(52,116,179,.84), rgba(52,116,179,.84)),
-    url("Images/biodiversity%20template%20-%20https___canva.link_axzg5w80xneaktl%20%282%29.png") right top / 1080px auto no-repeat;
   content: "";
+  pointer-events: none;
 }
 
-.learning-section::after {
-  position: absolute;
-  z-index: -1;
-  right: 0;
+.learning-section::before,
+.meetings-section::before {
+  top: 0;
+  height: 280px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  background:
+    linear-gradient(var(--grain-blue-overlay), var(--grain-blue-overlay)),
+    url("Images/biodiversity%20template%20-%20https___canva.link_axzg5w80xneaktl%20%282%29.png") right top / var(--grain-art-width) auto no-repeat;
+}
+
+.learning-section::after,
+.meetings-section::after {
   bottom: 0;
-  left: 0;
   height: 84px;
   transform: scaleX(-1);
   transform-origin: center;
   background:
-    linear-gradient(rgba(52,116,179,.62), rgba(52,116,179,.62)),
-    url("Images/biodiversity%20template%20-%20https___canva.link_axzg5w80xneaktl%20%282%29.png") right top / 100% auto no-repeat;
-  content: "";
+    linear-gradient(var(--grain-blue-overlay), var(--grain-blue-overlay)),
+    url("Images/biodiversity%20template%20-%20https___canva.link_axzg5w80xneaktl%20%282%29.png") right top / var(--grain-art-width) auto no-repeat;
 }
 
 .learning-section > .section-wrap {
@@ -1244,7 +1259,49 @@ a.training-recording {
   font-size: 8px;
 }
 
-.meetings-section,
+.meetings-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 84px 0 98px;
+  background-color: var(--blue-deep);
+  background-image:
+    linear-gradient(var(--grain-blue-overlay), var(--grain-blue-overlay)),
+    url("Images/blue%20background.png");
+  background-position: center top, center top;
+  background-repeat: repeat, repeat-y;
+  background-size: auto, var(--grain-art-width) auto;
+  color: #fff;
+}
+
+.meetings-section > .section-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.meetings-section .section-kicker {
+  border-color: rgba(255,255,255,.38);
+  color: rgba(255,255,255,.78);
+}
+
+.meetings-section .section-kicker span,
+.meetings-section .eyebrow {
+  color: rgba(255,255,255,.82);
+}
+
+.meetings-section .meetings-heading h2 em {
+  color: var(--lime);
+}
+
+.meetings-section .meeting-introduction h2 {
+  color: var(--lime);
+}
+
+.meetings-section .meeting-section-heading h3,
+.meetings-section .meeting-gallery-heading h3 {
+  color: var(--lime);
+}
+
 .stories-section {
   padding: 84px 0 98px;
   background: var(--paper-light);
@@ -1278,7 +1335,8 @@ a.training-recording {
   align-items: flex-start;
   padding: 28px 30px;
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--paper-light);
+  color: var(--ink);
 }
 
 .meeting-agenda h3,
@@ -1346,17 +1404,31 @@ a.training-recording {
   line-height: .98;
 }
 
-.meeting-introduction > p:last-child {
-  max-width: 520px;
+.meeting-introduction-media {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.meeting-introduction-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+}
+
+.meeting-introduction-media p {
   margin: 0;
-  color: #39495a;
+  color: rgba(255,255,255,.88);
   font-size: 15px;
   line-height: 1.8;
 }
 
 .meeting-content {
   padding-top: 40px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255,255,255,.35);
 }
 
 .meeting-section-heading,
@@ -1390,20 +1462,48 @@ a.training-recording {
   min-height: 150px;
   padding: 24px 26px;
   border: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--paper-light);
+  color: var(--ink);
 }
 
 .meeting-note-card h4 {
   margin: 18px 0 9px;
   font-size: 19px;
+  text-align: left;
 }
 
 .meeting-note-card p {
   max-width: 430px;
-  margin: 0;
+  margin: 0 auto;
   color: rgba(23,25,29,.68);
   font-size: 13px;
   line-height: 1.65;
+  text-align: center;
+}
+
+.meeting-note-photo-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 18px;
+  overflow: hidden;
+}
+
+.meeting-note-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meeting-note-photo-ranchi {
+  object-position: center 62%;
+  transform: scale(1.06);
+  transform-origin: center bottom;
+}
+
+.meeting-note-copy {
+  display: grid;
+  gap: 12px;
 }
 
 .meeting-card-index {
@@ -1431,45 +1531,16 @@ a.training-recording {
 }
 
 .meeting-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 14px;
+  columns: 4 220px;
+  column-gap: 14px;
 }
 
-.meeting-photo-slot {
-  display: flex;
-  min-height: 170px;
-  aspect-ratio: 4 / 3;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 1px dashed rgba(23,25,29,.2);
-  background: linear-gradient(135deg, rgba(52,116,179,.07), rgba(54,91,63,.07));
-  color: #586d82;
-}
-
-.meeting-photo-slot > span {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid rgba(52,116,179,.25);
-  border-radius: 50%;
-  color: var(--blue-deep);
-  font-family: var(--display);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.meeting-photo-slot p {
-  margin: 0;
-  font-size: 12px;
-}
-
-.meeting-gallery > .coming-soon {
-  margin-top: 4px;
+.meeting-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 14px;
+  break-inside: avoid;
 }
 
 .stories-heading h2 em {
@@ -1595,8 +1666,14 @@ a.training-recording {
 
 .partners-section {
   padding: 75px 0 81px;
-  background: #d7e5f3;
-  color: var(--ink);
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(90deg, #3474b3 0%, #3474b3 68%, rgba(52,116,179,.65) 83%, transparent 100%),
+    url("Images/biodiversity%20template%20-%20https___canva.link_axzg5w80xneaktl%20%282%29.png");
+  background-position: center, right center;
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, auto 100%;
+  color: #fff;
 }
 
 .partners-inner {
@@ -1647,7 +1724,7 @@ a.training-recording {
 
 .partner-support {
   margin: 0;
-  color: #39495a;
+  color: rgba(255,255,255,.9);
   font-size: 14px;
   line-height: 1.75;
 }
@@ -1658,9 +1735,12 @@ a.training-recording {
 }
 
 .partner-invitation {
-  padding: 20px 22px;
+  width: 100%;
+  max-width: 420px;
+  padding: 14px 16px;
   border-left: 3px solid var(--blue);
-  background: rgba(255,255,255,.42);
+  background: rgba(247,250,254,.92);
+  color: var(--ink);
 }
 
 .partner-social h3 {
@@ -1672,8 +1752,8 @@ a.training-recording {
 .partner-invitation p {
   margin: 0;
   color: #39495a;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.55;
 }
 
 .partner-social-links {
@@ -1721,8 +1801,8 @@ a.training-recording {
 
 .site-footer {
   padding: 8px 6.2% 5px;
-  background: #d7e5f3;
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .footer-top {
@@ -1738,7 +1818,7 @@ a.training-recording {
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 5px;
-  color: #39495a;
+  color: rgba(255,255,255,.9);
   font-family: var(--serif);
   font-size: 9px;
   letter-spacing: .08em;
@@ -1755,7 +1835,7 @@ a.training-recording {
   height: 3px;
   margin: 0 5px;
   border-radius: 50%;
-  background: #39495a;
+  background: currentColor;
   vertical-align: middle;
 }
 
@@ -1775,8 +1855,8 @@ a.training-recording {
   display: flex;
   justify-content: space-between;
   padding-top: 6px;
-  border-top: 1px solid rgba(23,25,29,.18);
-  color: var(--muted);
+  border-top: 1px solid rgba(255,255,255,.35);
+  color: rgba(255,255,255,.82);
   font-size: 8px;
 }
 
@@ -2066,6 +2146,10 @@ a.training-recording {
     grid-template-columns: 1fr;
   }
 
+  .meeting-introduction-media {
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  }
+
   .meeting-agenda {
     min-height: 0;
   }
@@ -2082,11 +2166,21 @@ a.training-recording {
   }
 
   .meeting-photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    columns: 2;
+    column-gap: 10px;
   }
 
-  .meeting-photo-slot {
-    min-height: 125px;
+  .meeting-photo {
+    margin-bottom: 10px;
+  }
+
+  .meeting-introduction-media {
+    grid-template-columns: 1fr;
+  }
+
+  .meeting-introduction-video {
+    width: min(100%, 240px);
+    margin: 0 auto;
   }
 
   .phase-grid,
